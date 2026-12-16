@@ -1,0 +1,107 @@
+#include<stdio.h>
+#include<iostream>
+#include<stdlib.h>
+#include<string.h>
+using namespace std;
+class NV{
+    string ten;
+    int ma;
+    float hsl;
+    int pc;
+public:
+    NV(){
+        ten="";
+        ma=0;
+        hsl=0;
+        pc=200;
+    }
+    NV(string name, int id, float hs, int pccv){
+        ten=name; ma=id; hsl=hs; pc=pccv; 
+    }
+    virtual void nhap();
+    virtual void in();
+    virtual float luong(){
+        return hsl*2340+pc;
+    }
+};
+    void NV::nhap(){
+        cout<<"Nhập tên nhân viên: ";
+        cin.ignore();
+        getline(cin,ten);
+        cout<<"Nhập mã nhân viên: ";
+        cin>>ma;
+        cout<<"Nhập hệ số lương: ";
+        cin>>hsl;
+    }
+void NV::in(){
+    cout<<"Tên: "<<ten<<" - Mã: "<<ma<<" - PC: "<<pc<<" - Lương NV: "<<NV::luong()<<endl;
+}
+class CB:public NV{
+    string cv;
+    float pccv;
+    public:
+        CB():NV(){
+            cv="";
+            pccv=0;
+        };
+        void nhap();
+        void in();
+        float luong(){
+            return NV::luong()+pccv;
+        };
+};
+void CB::nhap(){
+    NV::nhap();
+    cout<<"Chọn chức vụ: 1(Giám đốc), 2(Trưởng phòng), 3(Phó phòng): ";
+    int lcv;
+    cin>>lcv;
+    if(lcv==1){
+        pccv=500;
+    }
+    else if(lcv==2){
+        pccv=250;
+    }
+    else if(lcv==1){
+        pccv=100;
+    }
+    else{
+        cout<<"Không hợp lệ, mặc định chức vụ là phó phòng.";
+        pccv=100;
+    }
+}
+void CB::in(){
+    NV::in();
+    cout<<"Chức vụ: "<<cv<<" - "<<"PCCV: "<<pccv;
+}
+int main(){
+    NV*p[100];
+    int n;
+    cout<<"Nhập số lượng nhân viên cần thêm: ";
+    cin>>n;
+    for(int i=0;i<n;i++){
+        cout<<"Nhập thông tin nhân viên thứ "<<i+1<<": "<<endl;
+        int tl;
+        cout<<"Nhập 1(CB) hoặc 2(NV): ";
+        cin>>tl;
+        if(tl==1){
+            p[i]=new CB();
+        }
+        else if(tl==2){
+            p[i]=new NV();
+        }
+        else{
+            cout<<"Không hợp lệ, mặc định tạo nhân viên.\n";
+            p[i]=new NV();
+        }
+        p[i]->nhap();
+    }
+    cout<<"\n---DANH SÁCH NHÂN VIÊN---\n";
+    for(int i=0;i<n;i++){
+        p[i]->in();
+        cout<<" - Thực lương: "<<p[i]->luong()<<endl;
+        if(i<n){
+            cout<<"----------------------------------"<<endl;
+        }
+    }
+    return 0;
+}
